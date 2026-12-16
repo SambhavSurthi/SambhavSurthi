@@ -1,0 +1,66 @@
+name: Profile cards
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install font tools
+        run: pip install fonttools
+
+      - name: Refresh contribution and repo data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          curl -fsS --retry 3 --retry-delay 5 -m 30 \
+            "https://github-contributions-api.jogruber.de/v4/${GITHUB_REPOSITORY_OWNER}?y=last" \
+            -o data/contributions.new
+          python3 -c "import json; d=json.load(open('data/contributions.new')); assert len(d['contributions']) > 300, 'too few days'"
+          mv data/contributions.new data/contributions.json
+          : > data/repos.ndjson
+          while read -r r; do
+            [ -n "$r" ] || continue
+            if out=$(gh api "repos/${GITHUB_REPOSITORY_OWNER}/$r" 2>/dev/null); then
+              echo "$out" | jq --arg n "$r" \
+                '{($n): {description, language, stargazers_count, forks_count, pushed_at}}' \
+                >> data/repos.ndjson
+            else
+              echo "skipping $r (not readable)"
+            fi
+          done < data/featured.txt
+          jq -s 'add // {}' data/repos.ndjson > data/repos.json
+          rm data/repos.ndjson
+          gh api "users/${GITHUB_REPOSITORY_OWNER}" --jq '{public_repos}' > data/profile.json
+
+      - name: Render profile cards
+        run: python3 scripts/build_cards.py
+
+      - name: Commit cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add cards data
+          git diff --staged --quiet || git commit -m "chore: refresh profile cards"
+          git push

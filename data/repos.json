@@ -1,0 +1,65 @@
+{
+    "LangGraph":  {
+                      "description":  "Continuous Learning of LangGraph",
+                      "forks_count":  0,
+                      "language":  "Jupyter Notebook",
+                      "pushed_at":  "2026-05-27T15:32:58Z",
+                      "stargazers_count":  0
+                  },
+    "Cart-Rescue":  {
+                        "description":  "An AI system that scores each active session for abandonment risk in real time, using signals already present in the data",
+                        "forks_count":  0,
+                        "language":  "JavaScript",
+                        "pushed_at":  "2026-08-08T07:22:43Z",
+                        "stargazers_count":  0
+                    },
+    "MemoryChat":  {
+                       "description":  "A Chatbot Application with short term and long term memory",
+                       "forks_count":  0,
+                       "language":  "TypeScript",
+                       "pushed_at":  "2026-05-04T14:39:02Z",
+                       "stargazers_count":  0
+                   },
+    "ChronoMind":  {
+                       "description":  "ChronoMind - Calender Agent",
+                       "forks_count":  0,
+                       "language":  "Jupyter Notebook",
+                       "pushed_at":  "2026-05-29T18:03:52Z",
+                       "stargazers_count":  0
+                   },
+    "RHEA":  {
+                 "description":  "RHEA - Research Hub for Exploration and Analysis",
+                 "forks_count":  0,
+                 "language":  "Python",
+                 "pushed_at":  "2026-11-25T23:57:29Z",
+                 "stargazers_count":  0
+             },
+    "PipelinePilot":  {
+                          "description":  "GitHub Pipeline Fixing Agent ",
+                          "forks_count":  0,
+                          "language":  "Python",
+                          "pushed_at":  "2026-05-23T18:01:14Z",
+                          "stargazers_count":  0
+                      },
+    "Chatbot":  {
+                    "description":  "Chatbot using langGraph",
+                    "forks_count":  0,
+                    "language":  "Python",
+                    "pushed_at":  "2026-05-23T18:02:06Z",
+                    "stargazers_count":  0
+                },
+    "BlogAgent":  {
+                      "description":  "A End to End Blog Writing Agent",
+                      "forks_count":  0,
+                      "language":  "Jupyter Notebook",
+                      "pushed_at":  "2026-05-06T20:27:25Z",
+                      "stargazers_count":  0
+                  },
+    "Research-Paper-Assistant":  {
+                                     "description":  "AI RESEARCH PAPER ASSISTANT: A HYBRID GRAPHRAG ARCHITECTURE FOR CITATION-GROUNDED, MULTI-DOCUMENT SCHOLARLY QUESTION ANSWERING",
+                                     "forks_count":  0,
+                                     "language":  "Python",
+                                     "pushed_at":  "2026-11-27T01:00:27Z",
+                                     "stargazers_count":  0
+                                 }
+}
