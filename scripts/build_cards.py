@@ -387,6 +387,8 @@ def card_hero(base):
     else:
         ring += txt(cx, cy + 22, "SS", 66, "fx", C["blue"], "middle")
     b.append(f'<g{A("", base + 0.35, "pop")}><g class="bob">{ring}</g></g>')
+    site_label = SITE.replace("https://", "").replace("http://", "").rstrip("/")
+    b.append(txt(cx + 4, cy + R + 40, site_label, 16, "fb", C["cream"], "middle", d=base + 0.6))
     return svg_doc(W, H, "".join(b), f"{NAME} - GitHub profile", f"{NAME}. {TAGLINE}", defs)
 
 
