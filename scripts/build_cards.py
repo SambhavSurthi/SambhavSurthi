@@ -369,7 +369,7 @@ def card_hero(base):
         m, s = sparkle(sx, sy, sr, C[col], 0.4 * k)
         b.append(dual(m, s))
     b.append(txt(50, 80, "hey, I'm", 42, "fh", C["yellow"], d=base + 0.1))
-    b.append(txt(48, 156, NAME, 70, "fx", C["cream"], d=base + 0.25))
+    b.append(txt(48, 156, NAME, 70, "fh", C["cream"], d=base + 0.25))
     b.append(txt(50, 198, TAGLINE, 22, "fb", C["cream"], d=base + 0.5))
     x = 50
     for i, (label, col) in enumerate(CHIPS):
